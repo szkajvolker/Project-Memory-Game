@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory Card Game</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Material Icon Link For Icons-->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <!--GOOGLE FONTS-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <h1 class="title">Memory Game</h1>
+    <div class="main">
+
+      <div class="ui-panel">
+        
+        <div class="controls">
+          <div class="difficulty-selector">
+            <label for="difficulty">Difficulty:</label>
+            <select id="difficulty">
+              <option value="easy">Easy (3×4)</option>
+              <option value="medium" selected>Medium (4×4)</option>
+              <option value="hard">Hard (6×6)</option>
+              <option value="insane">Insane (8×8)</option>
+            </select>
+          </div>
+          <div class="panel2">
+            <button class="button">Start</button>
+            <div class="help-div">
+              <button class="help-button">HELP</button>
+              <p class="hint">5</p>
+            </div>
+          </div>
+        </div>
+        <div class="timer-div">
+          <p id="timer">--:--</p>
+        </div>
+      </div>
+      <div class="wrapper">
+        <ul class="cards"></ul>
+      </div>
+    </div>
+  </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

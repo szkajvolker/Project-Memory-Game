@@ -1,0 +1,259 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Pacifico", cursive;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #6563ff;
+}
+.main {
+  display: flex;
+  flex-direction: row;
+}
+.title {
+  color: rgb(105, 29, 245);
+  background-color: #f8f8f8;
+  border-radius: 20px;
+  padding: 5px;
+  margin-bottom: 10px;
+  margin-top: 5px;
+}
+
+.ui-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+}
+.controls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px 25px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.difficulty-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.difficulty-selector label {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.difficulty-selector select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #fff;
+  font-family: "Pacifico", cursive;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+body.playing .difficulty-selector {
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.timer-div {
+  display: flex;
+  color: #f8f8f8;
+  background: rgba(255, 255, 255, 0.1);
+  margin-bottom: 20px;
+  padding: 15px 25px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  width: fit-content;
+  justify-items: center;
+  justify-self: flex-end;
+}
+.button {
+  width: 40%;
+  height: 40%;
+  margin: 20px;
+  padding: 5px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #6563ff;
+  border: 5px solid;
+}
+.button:hover {
+  background-color: bisque;
+}
+
+.help-div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.wrapper {
+  padding: 20px;
+  background: #f8f8f8;
+  border-radius: 10px;
+  display: inline-block;
+  min-width: fit-content;
+  min-height: fit-content;
+  margin: 10px;
+}
+.panel {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-items: center;
+  gap: 10px;
+  margin: 20px;
+}
+.panel2 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-items: center;
+}
+.cards,
+.card,
+.view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cards {
+  display: grid;
+  gap: 10px;
+  height: auto;
+  width: auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.cards .card {
+  cursor: pointer;
+  position: relative;
+  perspective: 800px;
+  transform-style: preserve-3d;
+}
+
+body.playing .cards .card:hover {
+  transform: scale(1.1);
+  transition-duration: 100ms;
+}
+.card.shake {
+  animation: shake 0.35s ease-in-out;
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-13px);
+  }
+  40% {
+    transform: translateX(13px);
+  }
+  60% {
+    transform: translateX(-8px);
+  }
+  80% {
+    transform: translateX(8px);
+  }
+}
+.cards .card .view {
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+  position: absolute;
+  background: #fff;
+  border-radius: 7px;
+  backface-visibility: hidden;
+  transition: transform 0.25s linear;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+.card .front-view span {
+  color: #6563ff;
+  font-size: 40px;
+}
+.card .back-view {
+  transform: rotateY(-180deg);
+}
+.card .back-view img {
+  max-width: 45px;
+}
+.card.flip .front-view {
+  transform: rotateY(180deg);
+}
+.card.flip .back-view {
+  transform: rotateY(0);
+}
+
+.card .front-view:hover {
+  color: rgb(255, 145, 0);
+}
+
+@media (max-width: 1200px) {
+  .cards {
+    max-width: 300px;
+  }
+}
+@media (min-width: 1201px) {
+  .cards .card {
+    height: 80px;
+    width: 80px;
+  }
+}
+
+@media (max-width: 800px) {
+  .cards .card {
+    height: 50px;
+    width: 50px;
+  }
+}
+@media (max-width: 600px) {
+  .cards .card {
+    height: 30px;
+    width: 30px;
+  }
+}
+
+@media (max-width: 800px) {
+  .controls {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 800px) {
+  .panel {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 1200px) {
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 800px) {
+  .main {
+    display: flex;
+    flex-direction: column;
+  }
+}
